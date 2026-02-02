@@ -16,9 +16,15 @@ const contactValidation = [
 // POST /api/contact
 router.post('/', contactValidation, async (req, res) => {
   try {
+    console.log('=== CONTACT REQUEST RECEIVED ===');
+    console.log('Origin:', req.headers.origin);
+    console.log('Body:', req.body);
+    console.log('================================');
+
     // Check validation errors
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
+      console.error('Validation errors:', errors.array());
       return res.status(400).json({ errors: errors.array() });
     }
 
@@ -71,8 +77,12 @@ router.post('/', contactValidation, async (req, res) => {
       id: savedContact._id
     });
   } catch (error) {
-    console.error('Contact form error:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    console.error('=== CONTACT FORM BACKEND ERROR ===');
+    console.error('Error name:', error.name);
+    console.error('Error message:', error.message);
+    console.error('Error stack:', error.stack);
+    console.error('===================================');
+    res.status(500).json({ error: 'Internal server error', details: error.message });
   }
 });
 
