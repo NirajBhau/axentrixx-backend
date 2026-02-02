@@ -21,14 +21,11 @@ connectDatabase();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS configuration - Allow specific origins
+// CORS configuration - Production origins only
 const allowedOrigins = [
   'https://axentrixx.netlify.app',
   'https://69807753d71e7d8d23257446--axentrixx.netlify.app',
-  'https://axentrixx-netlify.app',
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'http://localhost:5000'
+  'https://axentrixx-netlify.app'
 ];
 
 app.use(cors({
