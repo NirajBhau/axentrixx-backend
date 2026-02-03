@@ -25,8 +25,11 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   'https://axentrixx.netlify.app',
   'https://69807753d71e7d8d23257446--axentrixx.netlify.app',
-  'https://axentrixx-netlify.app'
+  'https://axentrixx-netlify.app',
+  'https://axentrixx.vercel.app',  // Vercel production
+  'https://axentrixx-kp3zu04ph-nirajbhaus-projects.vercel.app',  // Vercel preview
 ];
+
 
 app.use(cors({
   origin: function (origin, callback) {
